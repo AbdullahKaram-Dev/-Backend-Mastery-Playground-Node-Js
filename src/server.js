@@ -23,8 +23,6 @@ app.post('/register', async (req, res) => {
 
     const user = {email, password: hashed}
 
-    console.log(user.password)
-
     users.push(user);
 
     res.status(201).json({message: 'user created'})
@@ -56,7 +54,7 @@ const createAccessToken = (user) => {
 }
 
 const createRefreshToken = (user) => {
-    return jwt.sign({email: user.email}, REFRESH_SECRET)
+    return jwt.sign({email: user.email}, REFRESH_SECRET,{expiresIn: '1d'})
 }
 
 
